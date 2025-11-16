@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+tests/test_audio/*.wav
+tests/test_audio/*.mp3
+tests/test_audio/*.flac
+tests/test_audio/*.mp4
+!tests/test_audio/.gitkeep
+
+# Model cache
+models/
+*.pth
+*.bin
+
+# Logs
+logs/
+*.log
