@@ -72,48 +72,53 @@ def main():
             embedding_model=args.embedding_model
         )
 
-        # 准备输出（嵌入向量太长，截断或完全保存）
+        # 统一入口，兼容 {data:{...}} 和旧结构
+        data = result.get("data", result)
+
+        # 输出到文件
         if args.output:
-            # 保存完整结果到文件
             output_path = Path(args.output)
             with open(output_path, 'w', encoding='utf-8') as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
             print(f"\n💾 结果已保存到: {output_path}")
 
-        # 终端显示（截断嵌入向量）
-        display_result = result.copy()
-        if (result.get("speaker_embedding") and
-                result["speaker_embedding"].get("embedding")):
-            display_result["speaker_embedding"]["embedding"] = \
-                result["speaker_embedding"]["embedding"][:10] + ["... (truncated)"]
+        # 截断 embedding 显示（仅用于终端打印）
+        display_data = data.copy()
+        speaker_emb = display_data.get("speaker_embedding", {})
+        if speaker_emb and speaker_emb.get("embedding"):
+            speaker_emb["embedding"] = (
+                speaker_emb["embedding"][:10] + ["... (truncated)"]
+            )
 
         if args.verbose:
             print("\n" + "=" * 70)
             print("📄 完整分析结果:")
             print("=" * 70)
-            print(json.dumps(display_result, ensure_ascii=False, indent=2))
+            print(json.dumps(display_data, ensure_ascii=False, indent=2))
         else:
-            # 简洁输出
             print("\n" + "=" * 70)
             print("📊 分析摘要:")
             print("=" * 70)
-            print(f"\n文件: {result['audio_info']['file_name']}")
-            print(f"时长: {result['audio_info']['duration']:.2f} 秒")
-            print(f"\n风格: {result['style_summary']['overall']}")
+
+            print(f"\n文件: {data['audio_info']['file_name']}")
+            print(f"时长: {data['audio_info']['duration']:.2f} 秒")
+
+            print(f"\n风格: {data['style_summary']['overall']}")
+
             print(f"\n详细特征:")
-            print(f"  • 音高: {result['acoustic_features']['pitch']['mean']:.1f} Hz "
-                  f"({result['style_summary']['pitch_description']})")
-            print(f"  • 语速: {result['acoustic_features']['speaking_rate']['syllables_per_second']:.1f} 音节/秒 "
-                  f"({result['style_summary']['rate_description']})")
-            print(f"  • 停顿: {result['acoustic_features']['pauses']['num_pauses']} 处")
-            print(f"  • 表达力: {result['style_summary']['expressiveness']}")
+            print(f"  • 音高: {data['acoustic_features']['pitch']['mean']:.1f} Hz "
+                f"({data['style_summary']['pitch_description']})")
+            print(f"  • 语速: {data['acoustic_features']['speaking_rate']['syllables_per_second']:.1f} 音节/秒 "
+                f"({data['style_summary']['rate_description']})")
+            print(f"  • 停顿: {data['acoustic_features']['pauses']['num_pauses']} 处")
+            print(f"  • 表达力: {data['style_summary']['expressiveness']}")
 
-            if result["speaker_embedding"].get("dimension"):
+            if data["speaker_embedding"].get("dimension"):
                 print(f"\n🎙️  声纹特征:")
-                print(f"  • 嵌入维度: {result['speaker_embedding']['dimension']}")
-                print(f"  • 向量范数: {result['speaker_embedding']['norm']:.4f}")
+                print(f"  • 嵌入维度: {data['speaker_embedding']['dimension']}")
+                print(f"  • 向量范数: {data['speaker_embedding']['norm']:.4f}")
 
-            print(f"\n⏱️  分析耗时: {result['metadata']['analysis_time']:.2f} 秒")
+            print(f"\n⏱️  分析耗时: {data['metadata']['analysis_time']:.2f} 秒")
             print("=" * 70)
 
         return 0

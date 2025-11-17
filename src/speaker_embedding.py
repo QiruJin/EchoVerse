@@ -97,7 +97,7 @@ class SpeakerEmbeddingExtractor:
             # 加载预训练模型（无需 Token！）
             self.classifier = EncoderClassifier.from_hparams(
                 source=self.model_name,
-                savedir=f"models/{self.model_name.replace('/', '_')}",
+                savedir=f"pretrained_models/{self.model_name.replace('/', '_')}",
                 run_opts={"device": self.device}
             )
 

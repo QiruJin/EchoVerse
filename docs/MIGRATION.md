@@ -148,7 +148,7 @@ pip install pyannote.audio==2.1.1
 
 #### Q: 模型存储在哪里？
 
-**A**: `models/speechbrain_spkrec-ecapa-voxceleb/`（自动创建）
+**A**: `pretrained_models/speechbrain_spkrec-ecapa-voxceleb/`（自动创建）
 
 ### 后续计划
 

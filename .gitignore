@@ -29,11 +29,18 @@ tests/test_audio/*.flac
 tests/test_audio/*.mp4
 !tests/test_audio/.gitkeep
 
-# Model cache
-models/
+# Pretrained model cache (SpeechBrain, etc.)
+pretrained_models/
 *.pth
 *.bin
 
 # Logs
 logs/
 *.log
+
+# API uploads & temp files
+uploads/
+.env
+
+# Jupyter
+.ipynb_checkpoints/

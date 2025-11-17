@@ -146,20 +146,22 @@ def analyze(
         # 组装最终结果
         result = {
             "success": True,
-            "audio_info": {
-                "file_name": audio_info["file_name"],
-                "duration": duration,
-                "sample_rate": sr,
-                "channels": 1,
-                "format": audio_info.get("format", "unknown")
-            },
-            "acoustic_features": acoustic_features,
-            "speaker_embedding": speaker_data,
-            "style_summary": style_summary,
-            "metadata": {
-                "analysis_time": time.time() - start_time,
-                "model_version": "0.1.0",
-                "embedding_model": embedding_model if include_embedding else None
+            "data": {
+                "audio_info": {
+                    "file_name": audio_info["file_name"],
+                    "duration": duration,
+                    "sample_rate": sr,
+                    "channels": 1,
+                    "format": audio_info.get("format", "unknown")
+                },
+                "acoustic_features": acoustic_features,
+                "speaker_embedding": speaker_data,
+                "style_summary": style_summary,
+                "metadata": {
+                    "analysis_time": time.time() - start_time,
+                    "model_version": "0.1.0",
+                    "embedding_model": embedding_model if include_embedding else None
+                }
             }
         }
 

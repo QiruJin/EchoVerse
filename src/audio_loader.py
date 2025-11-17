@@ -36,9 +36,9 @@ def _check_ffmpeg() -> bool:
         bool: 是否安装
     """
     try:
-        subprocess.run(
+        subprocess.run( #subprocess模块用于执行系统命令，连接它们的输入/输出/错误管道，并获得它们的返回码。
             ['ffmpeg', '-version'],
-            stdout=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, #用DEVNULL屏蔽输出, 静默检测
             stderr=subprocess.DEVNULL,
             check=True
         )
@@ -94,7 +94,7 @@ def _convert_to_wav(
             "-i", input_path,     # 输入文件（mp4）
             "-vn",                # 移除视频流
             "-ac", "1",           # 转单声道
-            "-ar", "16000",       # 重采样到 16k
+            "-ar", str(sample_rate),       # 重采样到 16k
             "-sample_fmt", "s16", # 强制 16-bit PCM（SpeechBrain 必须）
             "-y",                 # 覆盖输出
             output_path           # 输出 wav

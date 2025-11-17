@@ -176,8 +176,8 @@ embedding = result['speaker_embedding']['embedding']
     }
   },
   "speaker_embedding": {
-    "embedding": [0.123, -0.456, ...],  // 512维向量
-    "dimension": 512,
+    "embedding": [0.123, -0.456, ...],  // 192维向量
+    "dimension": 192,
     "norm": 12.3456
   },
   "style_summary": {
@@ -190,7 +190,7 @@ embedding = result['speaker_embedding']['embedding']
   "metadata": {
     "analysis_time": 8.52,
     "model_version": "0.1.0",
-    "embedding_model": "pyannote/embedding"
+    "embedding_model": "speechbrain/spkrec-ecapa-voxceleb"
   }
 }
 ```
